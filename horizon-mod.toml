@@ -12,5 +12,5 @@ capabilities = ["registries"]
 ported_from = { id = "papiproxybridge", version = "1.8.4", license = "Apache-2.0", url = "https://modrinth.com/plugin/papiproxybridge" }
 
 [wasm]
-sha512 = "63761f6e5bce2f6389fd9e86660879ded8fcd0a08f6e0c28c6b374d4239138c4166bdea5ca4c670da8263ce6cdca418e6ad502b7765a80cd82fef3893e6e758f"
+sha512 = "93464980e0b7ecd63e108598524090e1144e8127641e4b48645f9bf132c89968ed74027cac25c33d763b6dc3408021c76ef3e45ef4cf9374912508eb8ddb6833"
 toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
