@@ -14,8 +14,7 @@ const BOOK: &str = "minecraft:written_book_content";
 /// How many letters weigh as much as another tag.
 const LETTERS: usize = 256;
 /// Empties what is in an item, so that reading it back from an armor stand is cheap.
-const EMPTY_CONTENTS: &str =
-    r#"{"type":"contents","component":"container","slot_source":{"type":"slot_range","slots":"weapon.mainhand"}}"#;
+const EMPTY_CONTENTS: &str = r#"{"type":"contents","component":"container","slot_source":{"type":"slot_range","slots":"weapon.mainhand"}}"#;
 const SET_COUNT_ZERO: &str = r#"{"type":"minecraft:set_count","count":0}"#;
 
 /// The tags of what holds items, and how the names of their kinds end, before which there may be a colour. To test for a

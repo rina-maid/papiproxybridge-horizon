@@ -33,7 +33,11 @@ impl Placeholders<'_> {
                 }
             }
             "time" => {
-                let now = self.state.clock.now(host, self.player.as_ref().map(|p| p.uuid()))? as i64;
+                let now = self
+                    .state
+                    .clock
+                    .now(host, self.player.as_ref().map(|p| p.uuid()))?
+                    as i64;
                 let pattern = if argument.trim().is_empty() {
                     USUAL_TIME
                 } else {
@@ -43,22 +47,27 @@ impl Placeholders<'_> {
                 text(pattern::simple_date(now, offset, pattern).unwrap_or_default())
             }
             "time_new" => {
-                let now = self.state.clock.now(host, self.player.as_ref().map(|p| p.uuid()))? as i64;
+                let now = self
+                    .state
+                    .clock
+                    .now(host, self.player.as_ref().map(|p| p.uuid()))?
+                    as i64;
                 // A zone by name (Asia/Bangkok) or by offset (+07:00); with neither, the server's own.
                 let offset = match named(argument, "zone") {
                     Some(zone) if zone.is_empty() => return text(""),
                     Some(zone) => format::offset(&zone).or_else(|| format::zone_offset(&zone, now)),
                     None => Some(self.state.clock.offset_at(now)),
                 };
-                let Some(offset) = offset else {
-                    return None;
-                };
+                let offset = offset?;
                 let pattern = named(argument, "format").unwrap_or_else(|| USUAL_TIME.to_owned());
                 text(pattern::date_time(now, offset, &pattern).unwrap_or_default())
             }
             "uptime" => {
                 let ticks = self.state.ticks;
-                let uptime = self.state.clock.uptime(host, self.player.as_ref().map(|p| p.uuid()), ticks);
+                let uptime =
+                    self.state
+                        .clock
+                        .uptime(host, self.player.as_ref().map(|p| p.uuid()), ticks);
                 match argument {
                     "" => text(format::duration(uptime / 1000)),
                     pattern => text(pattern::duration(uptime, pattern).unwrap_or_default()),
@@ -130,9 +139,10 @@ impl Placeholders<'_> {
             return Some(false);
         }
         self.state.budget.owe(COMMAND);
-        let answer = self.host.commands().run_command_with_output(&format!(
-            "execute if score # {name} matches 0"
-        ));
+        let answer = self
+            .host
+            .commands()
+            .run_command_with_output(&format!("execute if score # {name} matches 0"));
         Some(
             !answer
                 .feedback

@@ -239,12 +239,11 @@ impl Hooks for Mod {
 
     /// The MOTD as the game sends it to a joining player: a component, then the icon, which is left.
     fn server_packet(&self, host: &mut dyn ServerHost, event: &mut ServerPacketEvent<'_>) -> Flow {
-        if event.packet.id.path() == "server_data" {
-            if let Ok((tag, _)) = Tag::from_network_bytes(event.body, None)
-                && let Ok(Some(motd)) = host.text_from_nbt(&tag)
-            {
-                self.with_state(|state| state.motd = Some(motd));
-            }
+        if event.packet.id.path() == "server_data"
+            && let Ok((tag, _)) = Tag::from_network_bytes(event.body, None)
+            && let Ok(Some(motd)) = host.text_from_nbt(&tag)
+        {
+            self.with_state(|state| state.motd = Some(motd));
         }
         Flow::Continue
     }

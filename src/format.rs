@@ -331,8 +331,16 @@ mod tests {
     #[test]
     fn zones_by_name() {
         assert_eq!(zone_offset("Asia/Bangkok", 0), Some(420));
-        assert_eq!(zone_offset("utc", 0), Some(0), "get is not strict about case");
-        assert_eq!(zone_offset("America/New_York", 0), Some(-300), "winter is EST");
+        assert_eq!(
+            zone_offset("utc", 0),
+            Some(0),
+            "get is not strict about case"
+        );
+        assert_eq!(
+            zone_offset("America/New_York", 0),
+            Some(-300),
+            "winter is EST"
+        );
         assert_eq!(
             zone_offset("America/New_York", 1_719_792_000_000),
             Some(-240),
