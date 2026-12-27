@@ -1,0 +1,16 @@
+id = "papiproxybridge"
+name = "PAPIProxyBridge"
+version = "0.1.0"
+description = "Answers the placeholder requests of PAPIProxyBridge on a Velocity proxy, with the placeholders of Text Placeholder API."
+authors = ["Aomsin"]
+credits = "PAPIProxyBridge by William278 (Apache-2.0). Text Placeholder API by Patbox (LGPL-3.0)."
+license = "LGPL-3.0-only"
+api = "0.2"
+# Not "both": players join without it.
+side = "server"
+capabilities = ["registries"]
+ported_from = { id = "papiproxybridge", version = "1.8.4", license = "Apache-2.0", url = "https://modrinth.com/plugin/papiproxybridge" }
+
+[wasm]
+sha512 = "63761f6e5bce2f6389fd9e86660879ded8fcd0a08f6e0c28c6b374d4239138c4166bdea5ca4c670da8263ce6cdca418e6ad502b7765a80cd82fef3893e6e758f"
+toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"

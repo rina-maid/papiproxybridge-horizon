@@ -1,0 +1,21 @@
+[package]
+name = "mod-papiproxybridge"
+version = "0.1.0"
+edition = "2024"
+license = "LGPL-3.0-only"
+publish = false
+
+[dependencies]
+# The pinned SDK's API crate, fetched into .horizon/sdk/ by any `cargo horizon-mod` command.
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
+# Time zones by name. jiff's reader, not one made by hand; alloc is enough for `tzif`, and
+# `now()` and `TimeZone::system()` are never called (a wasm mod has no clock of its own).
+jiff = { version = "1", default-features = false, features = ["alloc"] }
+jiff-tzdb = "1"
+
+[dev-dependencies]
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api", features = ["testing"] }
+
+# The SDK build this mod is made for: `cargo horizon-mod update` moves it.
+[package.metadata.horizon]
+sdk = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
